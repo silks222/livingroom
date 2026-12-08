@@ -42,8 +42,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-
 body:not([data-step="email"]) .poster img{filter:blur(14px) saturate(1.1);opacity:.7}
 .poster::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,var(--ink))}
 /* The poster sits whole in the middle, its edges feathered into a blurred, stretched copy of itself */
-.poster{display:grid;place-items:center}
-.poster img#poster{position:relative;width:auto;height:auto;max-width:100%;max-height:100%;
+.poster img#poster{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;
   -webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);
   -webkit-mask-composite:source-in;
   mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);
@@ -143,7 +142,9 @@ input::placeholder,textarea::placeholder{color:var(--hint);font-family:var(--dis
   /* Phone: show the whole poster, letterboxed over a blurred copy of itself */
   .poster{position:relative;height:min(150vw,64vh);height:min(150vw,64svh);transition:height .9s ease}
   body:not([data-step="email"]) .poster{height:120px}
-  .poster::after{background:linear-gradient(to bottom,transparent 82%,var(--ink))}
+  .poster::after{background:linear-gradient(to bottom,transparent 92%,var(--ink))}
+  /* Phone: leave a margin so the feathered edge falls outside the artwork, not on it */
+  .poster img#poster{max-width:90%;max-height:92%}
   main{justify-content:flex-start;padding-top:20px}
   .top{margin-bottom:24px}
 }
@@ -295,8 +296,9 @@ const EVENTS = {
     when: "12.06.26",
     feedbackTitle: "How was <em>the event?</em>",
     about: [
-      "In this Living Room session, we hope you were able to deepen your relationship with art and therefore your self. And sometimes that means blurring the edges of your ego so that you can lean into the mystery of colour and water.",
+      "As we explored art without the ego, and learned how to blur the edges with water and colour.",
       "Thank you Fizza (@fizza.khd) for guiding this beautiful watercolour session.",
+      "We hope you were able to deepen your relationship with art, and therefore your self.",
       "An event designed to be intimate and immersive."
     ],
     creditsTitle: "Your Hosts",
